@@ -11,39 +11,16 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Gestiona la navegación entre vistas FXML y la inyección del servicio compartido en los controladores.
- */
 public class SceneNavigator {
 
-    /**
-     * Escenario principal sobre el que se cargan las escenas de la aplicación.
-     */
     private static Stage stage;
 
-    /**
-     * Instancia compartida del servicio de clínica inyectada a cada controlador.
-     */
     private static final ClinicaService service = new ClinicaService();
 
-    /**
-     * Establece el {@link Stage} principal utilizado para cambiar de escena.
-     *
-     * @param stage escenario principal de la aplicación
-     */
     public static void setStage(Stage stage) {
         SceneNavigator.stage = stage;
     }
 
-    /**
-     * Carga la vista FXML indicada, instancia su controlador inyectando {@link ClinicaService}
-     * y actualiza el título y la escena del escenario principal.
-     *
-     * @param fxml nombre del archivo FXML dentro de la carpeta {@code views/}
-     * @param title título que se asignará a la ventana
-     * @throws IllegalArgumentException si el nombre de vista FXML no está soportado
-     * @throws RuntimeException si ocurre un error de entrada/salida al cargar el FXML
-     */
     public static void navigateToInjection(String fxml, String title) {
         FXMLLoader fxmlLoader = new FXMLLoader(AppG1.class.getResource("views/" + fxml));
 
